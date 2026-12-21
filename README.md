@@ -1,5 +1,7 @@
 # NAGATO
 
+[![CI](https://github.com/bangbang93/nagato/actions/workflows/ci.yml/badge.svg)](https://github.com/bangbang93/nagato/actions/workflows/ci.yml)
+
 **N**agato **A**lways **G**ets **A**ll **T**rees **O**rganized
 
 长门有希是「情报统合思念体」的人形界面，负责把一切信息系统化。NAGATO 是你工作区的那个界面：一个文件夹里几十到几百个 git 仓库，人和 coding agent 都能在不到一秒内回答「X 在哪、是什么、哪个是变体或 worktree、还活着吗」，而且这份地图不需要人定时维护。

@@ -26,7 +26,7 @@ cargo fmt --check
 cargo build --release && ./target/release/nagato --root <某个多仓库目录> --home /tmp/nagato update   # 真实工作区验证
 ```
 
-提交前四条都要过。
+提交前四条都要过；CI（`.github/workflows/ci.yml`）在 push 和 PR 上跑同样四条，另加 1.85 的 `cargo check` 守住 `rust-version`。
 
 ## 结构
 
