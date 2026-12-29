@@ -32,10 +32,12 @@ cargo build --release && ./target/release/nagato --root <某个多仓库目录> 
 
 | 文件 | 职责 |
 | --- | --- |
-| `src/main.rs` | clap 定义、根目录解析（`--root` 可重复 / `$NAGATO_ROOT` / overlay 的 `roots`、`root`；只有 overlay 里的根能带 name）、`update` 写文件策略、日期 |
+| `src/main.rs` | 入口：解析参数、把错误映射到退出码 |
+| `src/cli.rs` | clap 定义、根目录与 home 解析（`--root` 可重复 / `$NAGATO_ROOT` / overlay 的 `roots`、`root`；只有 overlay 里的根能带 name）、子命令分发与输出 |
+| `src/app.rs` | `init` / `update` 写文件策略、overlay → scan → model 的编排、日期 |
 | `src/scan.rs` | 按根遍历（先查 `.git` 再剪枝，所以叫 `build` 的仓库也能被发现）、并行取 git 元数据、清单识别、worktree 归并、多根重名检查 |
 | `src/git.rs` | 只读 git 调用；`normalize_remote` 把远端 URL 规范成 `host/group/repo` |
-| `src/overlay.rs` | `nagato.toml` 的数据结构与骨架生成 |
+| `src/overlay.rs` | `nagato.toml` 的数据结构与骨架生成；文件名 `FILE`，overlay 里路径的 `~/` 展开 |
 | `src/model.rs` | scan ⊕ overlay → `Report`（sections / unassigned / todo / missing） |
 | `src/render.rs` | markdown、catalog.json、`check` 与 `todo` 的输出 |
 | `src/resolve.rs` | 短语匹配与分值：别名 > 目录名 > 说明 > 路径 > 备注 |

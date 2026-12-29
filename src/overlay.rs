@@ -1,6 +1,8 @@
 use anyhow::{Context, Result};
 use serde::Deserialize;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+
+pub const FILE: &str = "nagato.toml";
 
 /// `nagato.toml`：人维护的说明层。顶层每个表（除 `workspace`、`section`）是一个条目，key 为相对工作区根目录的路径。
 #[derive(Debug, Default, Deserialize)]
@@ -76,6 +78,13 @@ pub fn load(path: &Path) -> Result<Option<Overlay>> {
     let overlay: Overlay =
         toml::from_str(&text).with_context(|| format!("解析 {}", path.display()))?;
     Ok(Some(overlay))
+}
+
+pub fn expand_tilde(p: &str) -> PathBuf {
+    match p.strip_prefix("~/") {
+        Some(rest) => PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(rest),
+        None => PathBuf::from(p),
+    }
 }
 
 pub fn skeleton(roots: &[crate::scan::Root]) -> String {
